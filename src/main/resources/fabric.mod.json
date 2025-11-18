@@ -1,0 +1,35 @@
+{
+  "schemaVersion": 1,
+  "id": "vinylmod",
+  "version": "${version}",
+  "name": "Vinyl Mod",
+  "description": "A Minecraft mod that allows players to import songs and play them as Vinyls! Support for albums as well.",
+  "authors": [],
+  "contact": {},
+  "license": "All-Rights-Reserved",
+  "icon": "assets/vinylmod/icon.png",
+  "environment": "*",
+  "entrypoints": {
+    "fabric-datagen": [
+      "org.vermetra.client.vinylmodDataGenerator"
+    ],
+    "client": [
+      "org.vermetra.client.vinylmodClient"
+    ],
+    "main": [
+      "org.vermetra.vinylmod"
+    ]
+  },
+  "mixins": [
+    "vinylmod.mixins.json",
+    {
+      "config": "vinylmod.client.mixins.json",
+      "environment": "client"
+    }
+  ],
+  "depends": {
+    "fabricloader": ">=${loader_version}",
+    "fabric": "*",
+    "minecraft": "${minecraft_version}"
+  }
+}
